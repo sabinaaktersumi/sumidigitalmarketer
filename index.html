@@ -1740,6 +1740,158 @@
     .ba{grid-template-columns:1fr}
     .ad-mini .case-result.small{font-size:.98rem}
   }
+
+  /* ============================================================
+     Motion restored, premium kept: elegant cursor glow and ring,
+     hero light that follows the mouse, scroll reveals, hover
+     lift and shine. No boxes come back, only movement.
+     ============================================================ */
+
+  /* Cursor: soft ambient glow + refined trailing ring (mouse only) */
+  .cursor-glow{position:fixed;top:0;left:0;width:520px;height:520px;margin:-260px 0 0 -260px;
+    border-radius:50%;pointer-events:none;z-index:1;opacity:0;transition:opacity .5s ease;
+    background:radial-gradient(circle,rgba(34,211,238,.13) 0%,rgba(124,108,255,.10) 38%,transparent 68%);
+    will-change:transform}
+  .cursor-glow.on{opacity:1}
+  .cursor-ring{width:34px;height:34px;margin:-17px 0 0 -17px;
+    border:1.5px solid rgba(34,211,238,.85);
+    box-shadow:0 0 18px rgba(34,211,238,.35),inset 0 0 12px rgba(124,108,255,.25);
+    transition:opacity .3s ease,width .28s cubic-bezier(.22,.61,.36,1),height .28s cubic-bezier(.22,.61,.36,1),
+      margin .28s cubic-bezier(.22,.61,.36,1),background .28s ease,border-color .28s ease}
+  .cursor-ring::after{width:4px;height:4px;margin:-2px 0 0 -2px;background:#22d3ee;
+    box-shadow:0 0 8px rgba(34,211,238,.9)}
+  .cursor-ring.on{opacity:1}
+  .cursor-ring.hot{width:56px;height:56px;margin:-28px 0 0 -28px;
+    background:rgba(124,108,255,.12);border-color:rgba(167,139,250,.95)}
+  .cursor-ring.press{width:24px;height:24px;margin:-12px 0 0 -12px;background:rgba(34,211,238,.18)}
+  @media (hover:hover) and (pointer:fine){
+    .cursor-ring{display:block!important}
+  }
+  @media (hover:none),(pointer:coarse){
+    .cursor-ring,.cursor-glow{display:none!important}
+  }
+
+  /* Hero: drifting colour orbs + light that follows the cursor */
+  .orb{display:block;opacity:.5}
+  .orb-a{width:440px;height:440px;top:-170px;right:-70px;
+    background:radial-gradient(circle,rgba(109,40,217,.5),transparent 68%);
+    filter:blur(52px);animation:orbDrift 12s ease-in-out infinite alternate}
+  .orb-b{width:400px;height:400px;bottom:-190px;left:-100px;
+    background:radial-gradient(circle,rgba(34,211,238,.34),transparent 68%);
+    filter:blur(52px);animation:orbDrift 14s ease-in-out infinite alternate-reverse}
+  .hero::before{display:block;opacity:.55;transition:opacity .45s ease;
+    background:
+      radial-gradient(640px circle at var(--mx,72%) var(--my,28%),rgba(34,211,238,.20),transparent 65%),
+      radial-gradient(540px circle at calc(100% - var(--mx,72%)) 88%,rgba(124,108,255,.20),transparent 65%)}
+  .hero.glow-on::before{opacity:1}
+  .badge .pulse{animation:pulseDot 2.2s ease-out infinite}
+  h1 .hl{background-image:linear-gradient(92deg,#a5b4fc,#22d3ee,#a78bfa,#a5b4fc);
+    background-size:220% 100%;animation:hlShift 7s ease-in-out infinite alternate}
+  @keyframes hlShift{from{background-position:0% 0}to{background-position:100% 0}}
+  .hero-head{animation:heroIn .75s cubic-bezier(.22,.61,.36,1) both}
+  .hero-copy .hero-cta{animation:heroIn .75s cubic-bezier(.22,.61,.36,1) .14s both}
+  .hero-copy .stats{animation:heroIn .75s cubic-bezier(.22,.61,.36,1) .26s both}
+  .photo-card{translate:calc(var(--px,0)*10px) calc(var(--py,0)*8px);
+    transition:transform .45s cubic-bezier(.22,.61,.36,1),translate .3s ease-out}
+  .photo-card.tilting{transition:transform .12s ease-out,translate .3s ease-out}
+  .photo-card img{transition:box-shadow .45s ease}
+  @media (hover:hover){
+    .photo-col:hover .photo-card img{box-shadow:0 36px 72px rgba(0,0,0,.48),0 0 0 1px rgba(34,211,238,.28),0 18px 44px rgba(87,34,178,.32)}
+    .stat:hover{transform:translateY(-3px)}
+    .stat{transition:transform .3s cubic-bezier(.22,.61,.36,1)}
+  }
+
+  /* Buttons: lift, glow and a soft shine sweep */
+  .btn{transition:transform .25s cubic-bezier(.22,.61,.36,1),box-shadow .3s ease,
+    background .25s ease,border-color .25s ease,color .25s ease}
+  .btn::after{display:block;left:-80%;width:50%;
+    background:linear-gradient(105deg,transparent,rgba(255,255,255,.38),transparent);
+    transition:left .6s ease}
+  .btn-primary{background:linear-gradient(120deg,#2b3fd6,#6d28d9,#2b3fd6);
+    background-size:200% 100%;background-position:0% 0;
+    transition:transform .25s cubic-bezier(.22,.61,.36,1),box-shadow .3s ease,background-position .5s ease}
+  @media (hover:hover){
+    .btn:hover{transform:translateY(-3px)}
+    .btn:hover::after{left:130%}
+    .btn-primary:hover{background-position:100% 0;
+      box-shadow:0 18px 38px rgba(80,50,210,.5),0 0 24px rgba(34,211,238,.22)}
+    .btn-ghost:hover{box-shadow:0 14px 30px rgba(0,0,0,.35),0 0 18px rgba(124,108,255,.18)}
+    .btn:active{transform:translateY(-1px) scale(.985)}
+    .back-link:hover{transform:translateY(-2px);color:var(--ink)}
+    .foot-social a:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.55);
+      box-shadow:0 12px 26px rgba(0,0,0,.4)}
+    .foot-col ul a:hover{transform:translateX(4px);color:#fff}
+    summary:hover{color:#c7ccff}
+  }
+  .foot-col ul a{transition:transform .22s ease,color .22s ease}
+  .foot-social a{transition:transform .25s cubic-bezier(.22,.61,.36,1),border-color .25s ease,box-shadow .25s ease}
+  summary{transition:color .22s ease}
+
+  /* Service strip: clearly gliding right to left */
+  .strip-track{animation-duration:34s}
+  .strip-sep{text-shadow:0 0 10px rgba(34,211,238,.65)}
+  @media (max-width:640px){ .strip-track{animation-duration:26s} }
+
+  /* Editorial rows and columns: gentle lift, cursor spotlight */
+  .pain,.svc,.pkg,.step,.flow div,.result,.growth,.ad-mini,.cert,.gads-card,.ai-card{
+    transition:transform .35s cubic-bezier(.22,.61,.36,1),border-color .3s ease}
+  .pain::after,.svc::after,.pkg::after,.result::after,.growth::after,
+  .ad-mini::after,.cert::after,.gads-card::after,.ai-card::after{
+    display:block;content:"";position:absolute;inset:0;border-radius:inherit;
+    pointer-events:none;opacity:0;transition:opacity .35s ease;
+    background:radial-gradient(400px circle at var(--cx,50%) var(--cy,50%),
+      rgba(34,211,238,.11),rgba(124,108,255,.06) 45%,transparent 68%)}
+  .svc .icon{transition:transform .35s cubic-bezier(.22,.61,.36,1),color .3s ease}
+  @media (hover:hover){
+    .pain:hover,.step:hover,.flow div:hover{transform:translateY(-5px);border-top-color:rgba(34,211,238,.5)}
+    .svc:hover,.pkg:hover{transform:translateY(-5px);border-top-color:rgba(34,211,238,.55)}
+    .pkg.featured:hover{border-top-color:var(--accent)}
+    .pain:hover::after,.svc:hover::after,.pkg:hover::after,.result:hover::after,
+    .growth:hover::after,.ad-mini:hover::after,.cert:hover::after,
+    .gads-card:hover::after,.ai-card:hover::after{opacity:1}
+    .svc:hover .icon{transform:translateY(-3px) scale(1.16) rotate(-5deg);color:#7dd3fc}
+    .ask button:hover{transform:translateX(5px);color:#fff}
+    .pf-tab:hover{transform:translateY(-2px);color:var(--ink);border-bottom-color:rgba(34,211,238,.6)}
+    .pf-tab[aria-pressed="true"]:hover{border-bottom-color:var(--accent)}
+  }
+  .pf-tab{transition:transform .25s cubic-bezier(.22,.61,.36,1),color .25s ease,border-color .25s ease}
+
+  /* Portfolio proof images: lift, zoom and glow on hover */
+  .result .shot,.growth img,.ad-mini img,.cert img,.ai-card img{
+    transition:transform .55s cubic-bezier(.22,.61,.36,1),box-shadow .45s ease,border-color .35s ease}
+  @media (hover:hover){
+    .result:hover,.growth:hover,.ad-mini:hover,.cert:hover{transform:translateY(-6px)}
+    .growth:hover img,.ad-mini:hover img,.cert:hover img{transform:scale(1.045);
+      border-color:rgba(34,211,238,.45);
+      box-shadow:0 30px 56px rgba(0,0,0,.5),0 14px 36px rgba(87,34,178,.34)}
+    .result:hover .shot,.ai-card:hover img{transform:scale(1.02);
+      border-color:rgba(34,211,238,.4);
+      box-shadow:0 30px 56px rgba(0,0,0,.5),0 14px 36px rgba(87,34,178,.3)}
+  }
+
+  /* Scroll reveal: clearly visible, smooth, lightly staggered */
+  .reveal{opacity:.14;transform:translateY(30px) scale(.988);filter:blur(4px);
+    transition:opacity .8s ease var(--d,0ms),
+      transform .8s cubic-bezier(.22,.61,.36,1) var(--d,0ms),
+      filter .8s ease var(--d,0ms)}
+  .reveal.in{opacity:1;transform:none;filter:none}
+  .scroll-progress{height:3px;box-shadow:0 0 12px rgba(34,211,238,.55)}
+  header.scrolled{box-shadow:0 14px 34px rgba(0,0,0,.38)}
+
+  /* WhatsApp: soft living pulse again */
+  .wa-icon::after{animation:wa-pulse 2.8s ease-out infinite}
+  @media (hover:hover){
+    .wa-float:hover .wa-icon{transform:translateY(-3px) scale(1.05)}
+    .wa-float:hover .wa-label{transform:translateY(-3px)}
+  }
+
+  /* Reduced motion: everything sits still */
+  @media (prefers-reduced-motion: reduce){
+    .cursor-ring,.cursor-glow,.orb,.hero::before{display:none!important}
+    .reveal{opacity:1;transform:none;filter:none}
+    .photo-card{translate:none}
+    .btn::after{display:none}
+  }
 </style>
 </head>
 <body>
@@ -2722,6 +2874,8 @@
 <script>
 (function(){
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var motionOK = !reduced && finePointer;
 
   /* header shadow + scroll progress bar */
   var header = document.querySelector('header');
@@ -2739,31 +2893,43 @@
   onScroll();
 
   /* trailing cursor ring: appears on first real mouse move, grows over clickable things */
-  if(false){
+  if(motionOK){
+    var glow = document.createElement('div');
+    glow.className = 'cursor-glow';
+    glow.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(glow);
     var ring = document.createElement('div');
     ring.className = 'cursor-ring';
     ring.setAttribute('aria-hidden', 'true');
     document.body.appendChild(ring);
-    var mx = -100, my = -100, rx = -100, ry = -100, ringRaf = null;
+    var mx = -100, my = -100, rx = -100, ry = -100, gx = -100, gy = -100, ringRaf = null;
     function ringLoop(){
       rx += (mx - rx) * .2; ry += (my - ry) * .2;
+      gx += (mx - gx) * .07; gy += (my - gy) * .07;
       ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
-      if(Math.abs(mx - rx) > .4 || Math.abs(my - ry) > .4){ ringRaf = requestAnimationFrame(ringLoop); }
+      glow.style.transform = 'translate(' + gx + 'px,' + gy + 'px)';
+      if(Math.abs(mx - rx) > .4 || Math.abs(my - ry) > .4 ||
+         Math.abs(mx - gx) > .6 || Math.abs(my - gy) > .6){ ringRaf = requestAnimationFrame(ringLoop); }
       else { ringRaf = null; }
     }
     document.addEventListener('mousemove', function(e){
       mx = e.clientX; my = e.clientY;
-      if(rx < -50){ rx = mx; ry = my; }
+      if(rx < -50){ rx = mx; ry = my; gx = mx; gy = my; }
       ring.classList.add('on');
+      glow.classList.add('on');
       var hot = e.target && e.target.closest && e.target.closest('a,button,summary,input,select,textarea,#results img');
       ring.classList.toggle('hot', !!hot);
       if(!ringRaf) ringRaf = requestAnimationFrame(ringLoop);
     }, {passive:true});
-    document.addEventListener('mouseleave', function(){ ring.classList.remove('on'); });
+    document.documentElement.addEventListener('mouseleave', function(){
+      ring.classList.remove('on'); glow.classList.remove('on');
+    });
+    document.addEventListener('mousedown', function(){ ring.classList.add('press'); });
+    document.addEventListener('mouseup', function(){ ring.classList.remove('press'); });
   }
 
-  /* card spotlight follows the cursor; service/package/pain cards also tilt toward it */
-  if(false){
+  /* cursor spotlight on rows and proof items; service/package rows tilt gently */
+  if(motionOK){
     var spotCards = document.querySelectorAll('.pain,.svc,.result,.growth,.ad-mini,.cert,.pkg,.gads-card,.ai-card');
     Array.prototype.forEach.call(spotCards, function(card){
       var tilts = card.classList.contains('svc') || card.classList.contains('pkg');
@@ -2774,7 +2940,7 @@
         card.style.setProperty('--cy', (y * 100) + '%');
         if(tilts){
           card.style.transition = 'transform .12s ease-out,box-shadow .3s ease,border-color .3s ease';
-          card.style.transform = 'perspective(900px) rotateY(' + ((x - .5) * 6).toFixed(2) + 'deg) rotateX(' + ((.5 - y) * 6).toFixed(2) + 'deg) translateY(-10px) scale(1.012)';
+          card.style.transform = 'perspective(1000px) rotateY(' + ((x - .5) * 3.5).toFixed(2) + 'deg) rotateX(' + ((.5 - y) * 3.5).toFixed(2) + 'deg) translateY(-5px)';
         }
       });
       card.addEventListener('mouseleave', function(){
@@ -2788,7 +2954,7 @@
   var hero = document.querySelector('.hero');
   var photoCol = document.querySelector('.photo-col');
   var photoCard = document.querySelector('.photo-card');
-  if(false){
+  if(motionOK && hero){
     var raf = null, tx = .72, ty = .28, cx = .72, cy = .28;
     function loop(){
       cx += (tx - cx) * .08; cy += (ty - cy) * .08;
@@ -2818,7 +2984,7 @@
         var x = (e.clientX - r.left) / r.width - .5;
         var y = (e.clientY - r.top) / r.height - .5;
         photoCard.classList.add('tilting');
-        photoCard.style.transform = 'rotateY(' + (x * 13).toFixed(2) + 'deg) rotateX(' + (-y * 13).toFixed(2) + 'deg) translateY(-7px) scale(1.025)';
+        photoCard.style.transform = 'rotateY(' + (x * 7).toFixed(2) + 'deg) rotateX(' + (-y * 7).toFixed(2) + 'deg) translateY(-4px) scale(1.015)';
       });
       photoCard.addEventListener('mouseleave', function(){
         photoCard.classList.remove('tilting');
@@ -2829,7 +2995,7 @@
 
   /* scroll reveal, once, lightly staggered within each group */
   var revealEls = Array.prototype.slice.call(document.querySelectorAll(
-    'section h2, section:not(.audit-page) .lead, .pain, .step, .about-card, .who > div, .pf-summary, .pf-cta'
+    'section h2, section:not(.audit-page) .lead, .pain, .svc, .step, .pkg, .about-card, .who > div, .pf-summary, .pf-head, .result, .growth, .ad-mini, .cert, .gads-card, .ai-card, .flow > div, .pf-cta, .faq details'
   ));
   if(reduced || !('IntersectionObserver' in window)){
     /* leave everything visible as-is */
@@ -2839,7 +3005,7 @@
       var parent = el.parentElement;
       var n = counts.get(parent) || 0;
       counts.set(parent, n + 1);
-      el.style.setProperty('--d', Math.min(n * 70, 280) + 'ms');
+      el.style.setProperty('--d', Math.min(n * 90, 360) + 'ms');
       el.classList.add('reveal');
     });
     var io = new IntersectionObserver(function(entries){
@@ -2853,7 +3019,7 @@
         setTimeout(function(){
           el.classList.remove('reveal', 'in');
           el.style.removeProperty('--d');
-        }, 760 + delay);
+        }, 920 + delay);
       });
     }, {threshold: .08, rootMargin: '0px 0px 80px 0px'});
     revealEls.forEach(function(el){ io.observe(el); });
@@ -2891,7 +3057,7 @@
     }
     requestAnimationFrame(frame);
   }
-  if(false){
+  if(!reduced && 'IntersectionObserver' in window){
     var nums = Array.prototype.slice.call(document.querySelectorAll('.stat b, .metric b, .pf-summary b'));
     var nio = new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
