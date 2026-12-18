@@ -2394,6 +2394,59 @@
     .pf-pager-top [data-pager-prev]{order:1;flex:none}
     .pf-pager-top [data-pager-next]{order:3;flex:none}
   }
+
+  /* ============================================================
+     Footer ends cleanly at the copyright bar, with no empty
+     space below it. A Back to home button sits in the bar, and
+     a matching floating pill appears at the bottom left once
+     the visitor has scrolled, clear of the WhatsApp button at
+     the bottom right. The floating pill steps aside near the
+     end of the page, where the bar button takes over.
+     ============================================================ */
+  footer{padding-bottom:0}
+  .foot-bar{padding:18px 0 calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .foot-bar-in{
+    align-items:center;
+    /* Keep bar content clear of the floating WhatsApp button */
+    padding-right:max(0px,calc(248px - max(20px,(100vw - 1120px) / 2)));
+  }
+  .foot-home-btn,.to-home-float{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border-radius:999px;text-decoration:none;font-weight:700;color:var(--ink);
+    border:1px solid transparent;
+    background:var(--shape-fill-strong) padding-box,var(--shape-stroke-strong) border-box;
+    box-shadow:var(--shape-shadow-small);
+    transition:transform .25s cubic-bezier(.22,.61,.36,1),box-shadow .25s ease,opacity .3s ease,visibility .3s ease;
+  }
+  .foot-home-btn{min-height:44px;padding:9px 17px;font-size:.92rem;margin-left:auto;white-space:nowrap}
+  .foot-home-btn svg,.to-home-float svg{width:16px;height:16px;flex:none;color:#22d3ee;transition:transform .25s ease}
+  .foot-home-btn:focus-visible,.to-home-float:focus-visible{outline:2.5px solid #22d3ee;outline-offset:2px}
+  .to-home-float{
+    position:fixed;left:20px;z-index:90;
+    bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    min-height:48px;padding:11px 19px;font-size:.94rem;white-space:nowrap;
+    box-shadow:var(--shape-shadow);
+    opacity:0;visibility:hidden;transform:translateY(14px);pointer-events:none;
+  }
+  .to-home-float.show{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+  @media (hover:hover){
+    .foot-home-btn:hover,.to-home-float.show:hover{transform:translateY(-2px);box-shadow:var(--shape-shadow-hover)}
+    .foot-home-btn:hover svg,.to-home-float:hover svg{transform:translateY(-2px)}
+  }
+  /* The services line already lives in the footer columns, so it
+     steps aside on smaller screens to keep the bar on one row */
+  @media (max-width:1320px){
+    .foot-bar-services{display:none}
+  }
+  @media (max-width:640px){
+    .foot-bar-in{flex-direction:row;flex-wrap:wrap;gap:10px 16px;padding-right:72px}
+    .foot-bar p{flex:1 1 180px}
+    .foot-home-btn{min-height:44px;padding:9px 15px;font-size:.9rem}
+    .to-home-float{
+      left:16px;min-height:46px;padding:10px 16px;font-size:.9rem;
+      bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    }
+  }
 </style>
 </head>
 <body>
@@ -3174,7 +3227,11 @@
   <div class="foot-bar">
     <div class="wrap foot-bar-in">
       <p data-bn="© ২০২৬ সাবিনা আক্তার সুমি। সর্বস্বত্ব সংরক্ষিত।">© 2026 Sabina Akter Sumi. All rights reserved.</p>
-      <p data-bn="Facebook Ads · Google Ads · SEO · AI অটোমেশন">Facebook Ads · Google Ads · SEO · AI Automation</p>
+      <p class="foot-bar-services" data-bn="Facebook Ads · Google Ads · SEO · AI অটোমেশন">Facebook Ads · Google Ads · SEO · AI Automation</p>
+      <a class="foot-home-btn" href="#top" data-to-home>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+        <span data-bn="হোমে ফিরুন">Back to home</span>
+      </a>
     </div>
   </div>
 </footer>
@@ -3184,6 +3241,11 @@
   <span class="wa-icon" aria-hidden="true">
     <svg viewBox="0 0 24 24" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
   </span>
+</a>
+
+<a class="to-home-float" id="to-home-float" href="#top" data-to-home hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  <span data-bn="হোমে ফিরুন">Back to home</span>
 </a>
 
 <dialog class="lightbox" id="lightbox" aria-label="Image preview">
@@ -3402,14 +3464,51 @@
   progress.className = 'scroll-progress';
   progress.setAttribute('aria-hidden', 'true');
   document.body.appendChild(progress);
+  /* Back to home: floating pill after scrolling, hidden near the
+     footer bar where the bar button sits, and on the audit page */
+  var toHomeFloat = document.getElementById('to-home-float');
+  var auditViewEl = document.getElementById('free-audit');
+  var toHomeTimer = null;
+  function setToHomeVisible(show){
+    if(!toHomeFloat) return;
+    if(show){
+      if(toHomeTimer){ clearTimeout(toHomeTimer); toHomeTimer = null; }
+      if(toHomeFloat.hidden){
+        toHomeFloat.hidden = false;
+        requestAnimationFrame(function(){
+          requestAnimationFrame(function(){ toHomeFloat.classList.add('show'); });
+        });
+      } else {
+        toHomeFloat.classList.add('show');
+      }
+    } else if(!toHomeFloat.hidden && !toHomeTimer){
+      toHomeFloat.classList.remove('show');
+      toHomeTimer = setTimeout(function(){
+        toHomeFloat.hidden = true;
+        toHomeTimer = null;
+      }, reduced ? 0 : 320);
+    }
+  }
   function onScroll(){
     header.classList.toggle('scrolled', window.scrollY > 8);
     var max = document.documentElement.scrollHeight - window.innerHeight;
     progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(window.scrollY / max, 1) : 0) + ')';
+    var nearBottom = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight) < 150;
+    var auditOpenNow = !!(auditViewEl && !auditViewEl.hidden);
+    setToHomeVisible(window.scrollY > 600 && !nearBottom && !auditOpenNow);
   }
   window.addEventListener('scroll', onScroll, {passive:true});
   window.addEventListener('resize', onScroll);
+  window.addEventListener('hashchange', onScroll);
   onScroll();
+  Array.prototype.slice.call(document.querySelectorAll('[data-to-home]')).forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      if(auditViewEl && !auditViewEl.hidden){ window.location.hash = 'top'; return; }
+      window.scrollTo({top:0, behavior: reduced ? 'auto' : 'smooth'});
+      try{ window.history.replaceState(null, '', '#top'); }catch(err){}
+    });
+  });
 
   /* trailing cursor ring: appears on first real mouse move, grows over clickable things */
   if(motionOK){
