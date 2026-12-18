@@ -1248,6 +1248,54 @@
     .wa-icon{width:56px;height:56px}
     .wa-icon svg{width:30px;height:30px}
   }
+
+  /* ============================================================
+     Free audit page: its own screen, opened from the audit
+     buttons. The landing page no longer carries the form.
+     ============================================================ */
+  [hidden]{display:none!important}
+  .audit-page{
+    position:relative;overflow:hidden;border-top:0;
+    min-height:calc(100svh - 65px);
+    padding:clamp(34px,5vw,54px) 0 calc(100px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:linear-gradient(135deg,color-mix(in srgb,#1537b2 8%,transparent),color-mix(in srgb,#5722b2 9%,transparent) 55%,color-mix(in srgb,#22d3ee 11%,transparent));
+  }
+  .audit-page .wrap{position:relative;z-index:1}
+  .back-link{
+    display:inline-flex;align-items:center;gap:9px;min-height:46px;
+    padding:10px 20px;border-radius:999px;text-decoration:none;
+    font-weight:800;font-size:.95rem;color:var(--ink);
+    border:1.5px solid transparent;
+    background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--stroke-grad-soft) border-box;
+    box-shadow:var(--card-shadow);
+    transition:transform .2s ease,box-shadow .25s ease;
+  }
+  .back-arrow{display:inline-block;font-size:1.05rem;line-height:1;transition:transform .2s ease}
+  @media (hover:hover){
+    .back-link:hover{transform:translateY(-2px);box-shadow:var(--card-shadow-hover)}
+    .back-link:hover .back-arrow{transform:translateX(-3px)}
+  }
+  .audit-page h1{margin-top:28px;font-size:clamp(2.15rem,4.6vw,3.2rem);font-weight:700;max-width:22ch}
+  .audit-page h1:focus{outline:none}
+  .audit-note{margin-top:12px;font-weight:700;font-size:.98rem;color:var(--green)}
+  .audit-page .contact-grid{margin-top:36px}
+  .audit-back-bottom{margin-top:42px}
+  .btn-wa{
+    background:linear-gradient(145deg,#22c55e 0%,#16a34a 55%,#128c4a 100%) padding-box,var(--stroke-grad-soft) border-box;
+    color:#ffffff;
+    box-shadow:0 12px 26px rgba(18,140,74,.34),0 3px 8px rgba(18,140,74,.22),inset 0 1px 0 rgba(255,255,255,.3);
+  }
+  .btn-wa svg{width:20px;height:20px;fill:#ffffff}
+  @media (hover:hover){ .btn-wa:hover{box-shadow:0 18px 34px rgba(18,140,74,.42),0 5px 12px rgba(18,140,74,.24),inset 0 1px 0 rgba(255,255,255,.34)} }
+  @keyframes pageIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .view-audit.page-in .audit-page .wrap{animation:pageIn .45s cubic-bezier(.22,.61,.36,1) both}
+  @media (max-width:640px){
+    .audit-page{padding-top:28px}
+    .audit-page h1{margin-top:22px;font-size:clamp(1.95rem,8.5vw,2.4rem)}
+    .audit-page .contact-grid{margin-top:28px}
+    .audit-back-bottom{margin-top:34px}
+    .audit-back-bottom .back-link{width:100%;justify-content:center;min-height:52px}
+  }
 </style>
 </head>
 <body>
@@ -1276,7 +1324,7 @@
   </div>
 </header>
 
-<main id="top">
+<main id="top" class="view-home">
 
   <!-- HERO -->
   <div class="hero">
@@ -1292,7 +1340,7 @@
           </h1>
         </div>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#contact">
+          <a class="btn btn-primary" href="#free-audit">
             <span data-bn="ফ্রি পেজ অডিট নিন">Get a free page audit</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
@@ -1739,7 +1787,7 @@
           <h3 data-bn="আপনার ব্যবসার জন্যও এমন রেজাল্ট চান?">Want results like this for your business?</h3>
           <p data-bn="ফ্রি পেজ অডিট নিন। আমি দেখিয়ে দেব, আগে কোন জিনিসটা ঠিক করলে সবচেয়ে ভালো হবে।">Get a free audit of your page. I will show you what to fix first.</p>
         </div>
-        <a class="btn" href="#contact">
+        <a class="btn" href="#free-audit">
           <span data-bn="ফ্রি পেজ অডিট নিন">Get my free page audit</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
@@ -1884,17 +1932,27 @@
         </details>
         <details>
           <summary data-bn="শুরু করতে কী লাগবে?">What do I need to get started?</summary>
-          <p data-bn="শুধু আপনার পেজের লিংক আর ব্যবসা সম্পর্কে দুই লাইন লাগবে। নিচের ফর্মটি পূরণ করুন।">Just your page link and two lines about your business. Fill in the form below.</p>
+          <p data-bn="শুধু আপনার পেজের লিংক আর ব্যবসা সম্পর্কে দুই লাইন লাগবে। ফ্রি পেজ অডিট বাটনে ক্লিক করে ছোট ফর্মটি পূরণ করুন।">Just your page link and two lines about your business. Tap Get a free page audit and fill in the short form.</p>
         </details>
       </div>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section class="contact" id="contact">
+</main>
+
+<!-- FREE AUDIT PAGE: separate screen, opened by the audit buttons -->
+<main class="view-audit" id="free-audit" hidden>
+  <section class="contact audit-page">
+    <span class="orb orb-a" aria-hidden="true"></span>
+    <span class="orb orb-b" aria-hidden="true"></span>
     <div class="wrap">
-      <h2 data-bn="ফ্রি পেজ অডিট নিন">Get your free page audit</h2>
-      <p class="lead" data-bn="১. ফর্মটি পূরণ করুন। ২. আপনার মেসেজ কপি করুন। ৩. Facebook-এ আমাকে পাঠিয়ে দিন।">1. Fill in the form. 2. Copy your message. 3. Send it to me on Facebook.</p>
+      <a class="back-link" href="#top" data-back-home>
+        <span class="back-arrow" aria-hidden="true">←</span>
+        <span data-bn="হোমে ফিরুন">Back to home</span>
+      </a>
+      <h1 id="audit-heading" tabindex="-1" data-bn="ফ্রি পেজ অডিট নিন">Get your free page audit</h1>
+      <p class="lead" data-bn="১. ফর্মটি পূরণ করুন। ২. আপনার মেসেজ কপি করুন। ৩. Facebook বা WhatsApp এ আমাকে পাঠিয়ে দিন।">1. Fill in the form. 2. Copy your message. 3. Send it to me on Facebook or WhatsApp.</p>
+      <p class="audit-note" data-bn="সম্পূর্ণ ফ্রি। কেনার জন্য কোনো চাপ নেই। বাংলা বা ইংরেজিতে রিপ্লাই পাবেন।">Completely free, with no pressure to buy. I reply in Bangla or English.</p>
 
       <div class="contact-grid">
         <form id="inquiry" autocomplete="off">
@@ -1949,6 +2007,10 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               <span data-bn="মেসেজ কপি করুন">Copy message</span>
             </button>
+            <a class="btn btn-wa" id="wa-send" href="https://wa.me/8801703787273" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+              <span data-bn="WhatsApp এ পাঠান">Send on WhatsApp</span>
+            </a>
             <a class="btn btn-ghost" href="https://www.facebook.com/sabinaaktersumi00" target="_blank" rel="noopener">
               <span data-bn="আমার Facebook পেজ খুলে মেসেজ পাঠান">Open my Facebook page and send it</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
@@ -1957,11 +2019,18 @@
           </div>
         </div>
       </div>
+
+      <div class="audit-back-bottom">
+        <a class="back-link" href="#top" data-back-home>
+          <span class="back-arrow" aria-hidden="true">←</span>
+          <span data-bn="হোমে ফিরুন">Back to home</span>
+        </a>
+      </div>
     </div>
   </section>
 </main>
 
-<footer>
+<footer id="site-footer">
   <div class="wrap foot-grid">
     <div class="foot-brand">
       <a class="brand" href="#top" aria-label="Sumi Akter, home">
@@ -1984,7 +2053,7 @@
         <li><a href="#process" data-bn="কাজের ধাপ">How it works</a></li>
         <li><a href="#packages" data-bn="প্যাকেজ">Packages</a></li>
         <li><a href="#faq" data-bn="প্রশ্ন">Questions</a></li>
-        <li><a href="#contact" data-bn="যোগাযোগ">Contact</a></li>
+        <li><a href="#free-audit" data-bn="ফ্রি অডিট">Free audit</a></li>
       </ul>
     </nav>
 
@@ -2002,7 +2071,7 @@
     <div class="foot-col foot-contact">
       <h3 data-bn="যোগাযোগ">Contact</h3>
       <p><span data-bn="ঢাকা, বাংলাদেশ">Dhaka, Bangladesh</span><br /><span data-bn="বিশ্বের যেকোনো জায়গার ক্লায়েন্টের সাথে অনলাইনে কাজ করি।">Working online with clients worldwide.</span></p>
-      <a class="btn" href="#contact">
+      <a class="btn" href="#free-audit">
         <span data-bn="ফ্রি পেজ অডিট নিন">Get a free page audit</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
@@ -2032,6 +2101,12 @@
 <script>
 (function(){
   var lang = 'en';
+  var auditOpen = false;
+  function updateTitle(){
+    document.title = auditOpen
+      ? (lang === 'bn' ? 'ফ্রি পেজ অডিট | সুমি আক্তার' : 'Free page audit | Sumi Akter')
+      : 'Sumi Akter | Facebook Ads, Google Ads, SEO and AI Automation';
+  }
   var translatables = Array.prototype.slice.call(document.querySelectorAll('[data-bn]'));
   translatables.forEach(function(el){ el.setAttribute('data-en', el.textContent); });
   var placeholders = Array.prototype.slice.call(document.querySelectorAll('[data-bn-ph]'));
@@ -2075,7 +2150,12 @@
     return lines.join('\n');
   }
 
-  function refresh(){ preview.textContent = buildMessage(); }
+  var waSend = document.getElementById('wa-send');
+  function refresh(){
+    var msg = buildMessage();
+    preview.textContent = msg;
+    if(waSend) waSend.href = 'https://wa.me/8801703787273?text=' + encodeURIComponent(msg);
+  }
   Object.keys(fields).forEach(function(k){
     fields[k].addEventListener('input', refresh);
     fields[k].addEventListener('change', refresh);
@@ -2094,6 +2174,7 @@
     document.getElementById('lang-en').setAttribute('aria-pressed', String(lang === 'en'));
     document.getElementById('lang-bn').setAttribute('aria-pressed', String(lang === 'bn'));
     copiedNote.textContent = '';
+    updateTitle();
     refresh();
   }
   document.getElementById('lang-en').addEventListener('click', function(){ setLang('en'); });
@@ -2104,8 +2185,8 @@
     btn.addEventListener('click', function(){
       fields.service.value = btn.getAttribute('data-service');
       refresh();
-      document.getElementById('contact').scrollIntoView({behavior:'smooth', block:'start'});
-      setTimeout(function(){ fields.name.focus({preventScroll:true}); }, 650);
+      openAuditPage();
+      setTimeout(function(){ fields.name.focus({preventScroll:true}); }, 450);
     });
   });
 
@@ -2113,8 +2194,8 @@
     var text = buildMessage();
     function done(){
       copiedNote.textContent = lang === 'bn'
-        ? 'কপি হয়েছে! এখন Facebook পেজে গিয়ে পেস্ট করে পাঠিয়ে দিন।'
-        : 'Copied! Now paste it into a message on my Facebook page.';
+        ? 'কপি হয়েছে! এখন Facebook বা WhatsApp এ আমাকে পাঠিয়ে দিন।'
+        : 'Copied! Now send it to me on Facebook or WhatsApp.';
     }
     function fallback(){
       var ta = document.createElement('textarea');
@@ -2150,6 +2231,67 @@
     document.getElementById('lightbox-close').addEventListener('click', function(){ lightbox.close(); });
     lightbox.addEventListener('click', function(e){ if(e.target === lightbox) lightbox.close(); });
   }
+
+  /* Separate free audit page: home and audit are two views in one file.
+     Audit buttons link to #free-audit, back links return home, and the
+     old #contact link still opens the audit page. */
+  var homeView = document.getElementById('top');
+  var auditView = document.getElementById('free-audit');
+  var siteFooter = document.getElementById('site-footer');
+  var auditHeading = document.getElementById('audit-heading');
+  var homeScrollY = 0;
+  var restoreHomeScroll = false;
+
+  function isAuditHash(){
+    return window.location.hash === '#free-audit' || window.location.hash === '#contact';
+  }
+  function showAudit(moveFocus){
+    if(!auditOpen) homeScrollY = window.scrollY;
+    auditOpen = true;
+    homeView.hidden = true;
+    siteFooter.hidden = true;
+    auditView.hidden = false;
+    updateTitle();
+    window.scrollTo(0, 0);
+    auditView.classList.remove('page-in');
+    void auditView.offsetWidth;
+    auditView.classList.add('page-in');
+    if(moveFocus && auditHeading) auditHeading.focus({preventScroll:true});
+  }
+  function showHome(){
+    var wasOpen = auditOpen;
+    auditOpen = false;
+    auditView.hidden = true;
+    homeView.hidden = false;
+    siteFooter.hidden = false;
+    updateTitle();
+    if(!wasOpen) return;
+    if(restoreHomeScroll){
+      restoreHomeScroll = false;
+      window.scrollTo(0, homeScrollY);
+      return;
+    }
+    var hash = window.location.hash;
+    if(hash && hash !== '#top'){
+      var target = document.getElementById(hash.slice(1));
+      if(target){ target.scrollIntoView({block:'start'}); return; }
+    }
+    window.scrollTo(0, 0);
+  }
+  function openAuditPage(){
+    if(window.location.hash === '#free-audit'){ showAudit(false); }
+    else { window.location.hash = 'free-audit'; }
+  }
+  window.addEventListener('hashchange', function(){
+    if(isAuditHash()){ showAudit(true); } else { showHome(); }
+  });
+  Array.prototype.slice.call(document.querySelectorAll('[data-back-home]')).forEach(function(a){
+    a.addEventListener('click', function(){ restoreHomeScroll = true; });
+  });
+  Array.prototype.slice.call(document.querySelectorAll('.brand')).forEach(function(a){
+    a.addEventListener('click', function(){ restoreHomeScroll = false; });
+  });
+  if(isAuditHash()) showAudit(false);
 
   refresh();
 })();
@@ -2265,7 +2407,7 @@
 
   /* scroll reveal, once, lightly staggered within each group */
   var revealEls = Array.prototype.slice.call(document.querySelectorAll(
-    'section h2, section .lead, .pain, .step, .about-card, .who > div, .pf-summary, .pf-cta'
+    'section h2, section:not(.audit-page) .lead, .pain, .step, .about-card, .who > div, .pf-summary, .pf-cta'
   ));
   if(reduced || !('IntersectionObserver' in window)){
     /* leave everything visible as-is */
